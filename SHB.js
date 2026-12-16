@@ -40,7 +40,7 @@ function showPage(page) {
 function startQuiz() {
     score = 0;
     currentQuestionIndex = 0;
-    quizQuestions = generateMathQuestions(5);
+    quizQuestions = generateMathQuestions(20);
 
     showPage(quizPage);
     showQuestion();
@@ -48,11 +48,12 @@ function startQuiz() {
 }
 
 
+
 function showQuestion() {
     const currentQuestion = quizQuestions[currentQuestionIndex];
 
-    questionText.textContent =
-        `ข้อ ${currentQuestionIndex + 1}/${quizQuestions.length}: ${currentQuestion.question}`;
+   questionText.textContent =
+        `ข้อ ${currentQuestionIndex + 1}/${quizQuestions.length} (${currentQuestion.level}) : ${currentQuestion.question}`;
 
     choicesContainer.innerHTML = "";
     feedback.textContent = "";
