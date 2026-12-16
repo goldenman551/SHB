@@ -4,29 +4,88 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Hand & Brain</title>
-
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="SHB.css">
+
     <script src="questions.js" defer></script>
     <script src="Camera.js" defer></script>
     <script src="handRecognition.js" defer></script>
     <script src="SHB.js" defer></script>
 </head>
-
 <body>
-    <main class="container">
 
-        <!-- Home Page -->
-        <section id="home-page" class="page active">
-            <h1>Smart Hand & Brain</h1>
-            <p>ระบบฝึกสมองและการเคลื่อนไหวของมือ</p>
-            <button id="start-btn">เริ่มฝึก</button>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-text">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2c5e4f" stroke-width="2">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7z"/>
+            </svg>
+            Smart Hand & Brain
+        </div>
+    </header>
+
+    <!-- 1. หน้าแรก (Home Page) -->
+    <main id="home-page" class="page active">
+        <section class="hero-card">
+            <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7z"/>
+                <path d="M9 13h6"/>
+                <path d="M9 17h6"/>
+            </svg>
+            <h1 class="hero-title">ระบบฝึกสมองและการเคลื่อนไหวของมือ</h1>
+            <p class="hero-subtitle">ฝึกฝนอย่างอ่อนโยน ปลอดภัย เหมาะกับทุกช่วงวัย</p>
+            <button id="start-btn" class="btn-primary" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+                เริ่มฝึก (20 ข้อ)
+            </button>
         </section>
 
-        <!-- Quiz Page -->
-        <section id="quiz-page" class="page">
-            <h2>แบบฝึกหัด</h2>
+        <!-- เมนูการ์ด 4 ปุ่ม (กดใช้งานได้จริงทั้งหมด) -->
+        <section class="grid-menu">
+            <div class="menu-card" id="card-hand">
+                <svg viewBox="0 0 24 24">
+                    <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/>
+                    <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/>
+                    <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/>
+                    <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+                </svg>
+                <span>ฝึกกล้ามเนื้อมือ</span>
+            </div>
 
-            <!-- กล่องแสดงภาพจากกล้อง + เส้นโครงมือ -->
+            <div class="menu-card" id="card-brain">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
+                    <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
+                </svg>
+                <span>ฝึกสมองและสมาธิ</span>
+            </div>
+
+            <div class="menu-card" id="card-stats">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 3v18h18"/>
+                    <path d="M18 17V9"/>
+                    <path d="M13 17V5"/>
+                    <path d="M8 17v-3"/>
+                </svg>
+                <span>ดูพัฒนาการ</span>
+            </div>
+
+            <div class="menu-card" id="card-guide">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>แนะนำการใช้งาน</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- 2. หน้าแบบฝึกหัด + กล้อง AI (Quiz Page) -->
+    <section id="quiz-page" class="page">
+        <div class="quiz-card">
             <div class="camera-box">
                 <div class="video-wrapper">
                     <video id="webcam" autoplay playsinline muted></video>
@@ -35,21 +94,39 @@
                 <p id="camera-status">กำลังเตรียมกล้อง...</p>
             </div>
 
-            <p id="question-text"></p>
+            <h2 id="question-text" class="question-title"></h2>
             <div class="choices"></div>
 
-            <p id="feedback"></p>
-            <button id="next-btn" type="button" hidden>ข้อต่อไป</button>
-            <button id="back-btn">กลับหน้าหลัก</button>
-        </section>
+            <p id="feedback" class="feedback-text"></p>
 
-        <!-- Result Page -->
-        <section id="result-page" class="page">
-            <h2>สรุปผลการฝึก</h2>
-            <p id="score-text">คะแนนของคุณ: 0</p>
-            <button id="home-btn">กลับหน้าหลัก</button>
-        </section>
+            <div class="quiz-actions">
+                <button id="next-btn" class="btn-primary" type="button" hidden>ข้อต่อไป</button>
+                <button id="back-btn" class="btn-secondary" type="button">กลับหน้าหลัก</button>
+            </div>
+        </div>
+    </section>
 
-    </main>
+    <!-- 3. หน้าสรุปผลคะแนน (Result Page) -->
+    <section id="result-page" class="page">
+        <div class="hero-card">
+            <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="7"/>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+            </svg>
+            <h2 class="hero-title">สรุปผลการฝึก</h2>
+            <p id="score-text" class="score-display">คะแนนของคุณ: 0/20</p>
+            <button id="home-btn" class="btn-primary" type="button">กลับหน้าหลัก</button>
+        </div>
+    </section>
+
+    <!-- หน้าต่างป๊อปอัป (Modal) สำหรับดูพัฒนาการ & แนะนำการใช้งาน -->
+    <div id="info-modal" class="modal-overlay" hidden>
+        <div class="modal-box">
+            <h3 id="modal-title" class="hero-title"></h3>
+            <div id="modal-body" class="modal-content"></div>
+            <button id="close-modal-btn" class="btn-primary" type="button">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
 </body>
 </html>
