@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hand & Brain</title>
+
+    <link rel="stylesheet" href="SHB.css">
+    <script src="questions.js" defer></script>
+    <script src="Camera.js" defer></script>
+    <script src="handRecognition.js" defer></script>
+    <script src="SHB.js" defer></script>
+</head>
+
+<body>
+    <main class="container">
+
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <h1>Smart Hand & Brain</h1>
+            <p>ระบบฝึกสมองและการเคลื่อนไหวของมือ</p>
+            <button id="start-btn">เริ่มฝึก</button>
+        </section>
+
+        <!-- Quiz Page -->
+        <section id="quiz-page" class="page">
+            <h2>แบบฝึกหัด</h2>
+
+            <!-- กล่องแสดงภาพจากกล้อง + เส้นโครงมือ -->
+            <div class="camera-box">
+                <div class="video-wrapper">
+                    <video id="webcam" autoplay playsinline muted></video>
+                    <canvas id="output-canvas"></canvas>
+                </div>
+                <p id="camera-status">กำลังเตรียมกล้อง...</p>
+            </div>
+
+            <p id="question-text"></p>
+            <div class="choices"></div>
+
+            <p id="feedback"></p>
+            <button id="next-btn" type="button" hidden>ข้อต่อไป</button>
+            <button id="back-btn">กลับหน้าหลัก</button>
+        </section>
+
+        <!-- Result Page -->
+        <section id="result-page" class="page">
+            <h2>สรุปผลการฝึก</h2>
+            <p id="score-text">คะแนนของคุณ: 0</p>
+            <button id="home-btn">กลับหน้าหลัก</button>
+        </section>
+
+    </main>
+</body>
+</html>
