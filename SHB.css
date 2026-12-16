@@ -305,3 +305,48 @@ body {
         grid-template-columns: repeat(4, 1fr);
     }
 }
+/* กล่องแนะนำท่าบริหารกล้ามเนื้อมือ */
+.exercise-box {
+    background-color: #eef5f2;
+    border: 2px solid #b8d4c8;
+    border-radius: 18px;
+    padding: 20px 16px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.exercise-emoji {
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.exercise-instruction {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--green-dark);
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 18px;
+    background-color: #d5e3dd;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: var(--green-dark);
+    transition: width 0.1s linear;
+}
+
+.exercise-rule {
+    font-size: 15px;
+    color: var(--gold-muted);
+    font-weight: 500;
+}

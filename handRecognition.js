@@ -3,13 +3,16 @@ let drawingUtils = null;
 let HandLandmarkerClass = null;
 
 let isDetecting = false;
-let gestureMode = "IDLE"; // "IDLE" | "ANSWER" | "NEXT"
+let gestureMode = "IDLE"; // "IDLE" | "ANSWER" | "NEXT" | "EXERCISE"
+let targetExerciseFingers = -1;
+let targetExerciseLabel = "";
 let lastVideoTime = -1;
 let lastTimestamp = 0;
 
-let heldGesture = -1; // ใช้ -1 แทนค่าว่าง เพื่อไม่ให้ชนกับเลข 0 (กำมือ)
+let heldGesture = -1;
 let holdStartTime = 0;
 const HOLD_DURATION_MS = 1000;
+const EXERCISE_HOLD_MS = 2000; // ค้างท่าบริหารกล้ามเนื้อมือ 2 วินาที
 
 async function initHandLandmarker() {
     if (handLandmarker) return handLandmarker;
@@ -50,8 +53,7 @@ async function initHandLandmarker() {
 }
 
 function countRaisedFingers(landmarks) {
-    // เทียบปลายนิ้ว (8, 12, 16, 20) กับข้อกลางนิ้ว (6, 10, 14, 18)
-    // ถ้ากำมือ นิ้วทั้ง 4 จะพับลง ทำให้ได้ค่าเป็น 0
+    // 0 = กำมือ, 1-3 = ชู 1-3 นิ้ว, 4 = แบมือเหยียดนิ้วครบ
     const fingerTips = [8, 12, 16, 20];
     const fingerPips = [6, 10, 14, 18];
     let count = 0;
@@ -67,6 +69,9 @@ function countRaisedFingers(landmarks) {
 function resetGestureHold() {
     heldGesture = -1;
     holdStartTime = 0;
+    if (typeof updateExerciseProgress === "function") {
+        updateExerciseProgress(0);
+    }
 }
 
 function setGestureMode(mode) {
@@ -74,14 +79,26 @@ function setGestureMode(mode) {
     resetGestureHold();
 }
 
+function setExerciseTarget(fingerCount, label = "") {
+    targetExerciseFingers = fingerCount;
+    targetExerciseLabel = label;
+    setGestureMode("EXERCISE");
+}
+
 async function startHandDetection() {
     try {
         await initHandLandmarker();
         isDetecting = true;
-        gestureMode = "ANSWER";
         lastVideoTime = -1;
         resetGestureHold();
-        cameraStatus.textContent = "AI พร้อมแล้ว! ชู 1, 2 หรือ 3 นิ้วค้างไว้ 1 วินาที";
+
+        if (gestureMode === "EXERCISE") {
+            cameraStatus.textContent = `ยกมือทำท่า "${targetExerciseLabel}" ค้างไว้ 2 วินาทีเพื่อผ่านด่าน`;
+        } else {
+            gestureMode = "ANSWER";
+            cameraStatus.textContent = "AI พร้อมแล้ว! ชู 1, 2 หรือ 3 นิ้วค้างไว้ 1 วินาที";
+        }
+
         requestAnimationFrame(detectHandsLoop);
     } catch (error) {
         console.error("MediaPipe Error:", error);
@@ -92,6 +109,8 @@ async function startHandDetection() {
 function stopHandDetection() {
     isDetecting = false;
     gestureMode = "IDLE";
+    targetExerciseFingers = -1;
+    targetExerciseLabel = "";
     resetGestureHold();
 }
 
@@ -116,7 +135,6 @@ function detectHandsLoop() {
             if (results.landmarks && results.landmarks.length > 0) {
                 const landmarks = results.landmarks[0];
 
-                // วาดเส้นโครงมือสีเขียว และจุดข้อต่อสีแดง
                 drawingUtils.drawConnectors(landmarks, HandLandmarkerClass.HAND_CONNECTIONS, {
                     color: "#00FF00",
                     lineWidth: 4
@@ -129,8 +147,39 @@ function detectHandsLoop() {
 
                 const fingerCount = countRaisedFingers(landmarks);
 
-                // โหมดที่ 1: รอชู 1-3 นิ้วเพื่อเลือกคำตอบ
-                if (gestureMode === "ANSWER") {
+                // โหมดฝึกกล้ามเนื้อมือ 10 ด่าน
+                if (gestureMode === "EXERCISE") {
+                    if (fingerCount === targetExerciseFingers) {
+                        if (heldGesture === fingerCount) {
+                            const elapsed = now - holdStartTime;
+                            const percent = Math.min(100, Math.round((elapsed / EXERCISE_HOLD_MS) * 100));
+
+                            if (typeof updateExerciseProgress === "function") {
+                                updateExerciseProgress(percent);
+                            }
+                            cameraStatus.textContent = `ท่าถูกต้อง! ค้าง "${targetExerciseLabel}" ไว้ (${percent}%)`;
+
+                            if (elapsed >= EXERCISE_HOLD_MS) {
+                                setGestureMode("IDLE");
+                                if (typeof updateExerciseProgress === "function") {
+                                    updateExerciseProgress(100);
+                                }
+                                if (typeof handleExerciseComplete === "function") {
+                                    handleExerciseComplete();
+                                }
+                            }
+                        } else {
+                            heldGesture = fingerCount;
+                            holdStartTime = now;
+                        }
+                    } else {
+                        resetGestureHold();
+                        const currentPose = fingerCount === 0 ? "กำมือ" : (fingerCount === 4 ? "แบมือ" : `ชู ${fingerCount} นิ้ว`);
+                        cameraStatus.textContent = `ต้องทำท่า: "${targetExerciseLabel}" (ตอนนี้คุณทำ: ${currentPose})`;
+                    }
+                }
+                // โหมดฝึกสมอง: ชู 1-3 นิ้วตอบคำถาม
+                else if (gestureMode === "ANSWER") {
                     if (fingerCount >= 1 && fingerCount <= 3) {
                         if (fingerCount === heldGesture) {
                             const elapsed = now - holdStartTime;
@@ -150,7 +199,7 @@ function detectHandsLoop() {
                         cameraStatus.textContent = `เห็นมือแล้ว! (นับได้ ${fingerCount} นิ้ว — กรุณาชู 1, 2 หรือ 3 นิ้ว)`;
                     }
                 }
-                // โหมดที่ 2: ตอบเสร็จแล้ว รอกำมือ (0 นิ้ว) เพื่อไปข้อถัดไป
+                // โหมดฝึกสมอง: กำมือไปข้อถัดไป
                 else if (gestureMode === "NEXT") {
                     const nextLabel = (typeof isLastQuestion === "function" && isLastQuestion())
                         ? "ดูผลคะแนน"
@@ -172,12 +221,14 @@ function detectHandsLoop() {
                         }
                     } else {
                         resetGestureHold();
-                        cameraStatus.textContent = `กำมือ (เก็บนิ้วทั้งหมด) ค้างไว้ 1 วินาที เพื่อไป${nextLabel}`;
+                        cameraStatus.textContent = `กำมือ (0 นิ้ว) ค้างไว้ 1 วินาที เพื่อไป${nextLabel}`;
                     }
                 }
             } else {
                 resetGestureHold();
-                if (gestureMode === "ANSWER") {
+                if (gestureMode === "EXERCISE") {
+                    cameraStatus.textContent = `ยกมือขึ้นกล้อง แล้วทำท่า "${targetExerciseLabel}" เพื่อผ่านด่าน`;
+                } else if (gestureMode === "ANSWER") {
                     cameraStatus.textContent = "ยังไม่เห็นมือ — ยกมือให้อยู่กลางกล้อง";
                 } else if (gestureMode === "NEXT") {
                     const nextLabel = (typeof isLastQuestion === "function" && isLastQuestion())

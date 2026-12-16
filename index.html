@@ -94,7 +94,18 @@
                 <p id="camera-status">กำลังเตรียมกล้อง...</p>
             </div>
 
-            <h2 id="question-text" class="question-title"></h2>
+           <h2 id="question-text" class="question-title"></h2>
+
+            <!-- กล่องแสดงวิธีทำมือเพื่อผ่านด่าน (แสดงเฉพาะโหมดฝึกกล้ามเนื้อมือ) -->
+            <div id="exercise-guide-box" class="exercise-box" hidden>
+                <div id="exercise-emoji" class="exercise-emoji">🖐️</div>
+                <p id="exercise-instruction" class="exercise-instruction"></p>
+                <div class="progress-track">
+                    <div id="exercise-progress-bar" class="progress-fill"></div>
+                </div>
+                <p id="exercise-pass-rule" class="exercise-rule">เกณฑ์ผ่านด่าน: ทำท่านี้ค้างไว้ 2 วินาทีจนแถบสีเขียวเต็ม</p>
+            </div>
+
             <div class="choices"></div>
 
             <p id="feedback" class="feedback-text"></p>
